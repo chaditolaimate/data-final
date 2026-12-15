@@ -1,0 +1,264 @@
+/* ==========================================================
+   Final project news article template
+   Palette: #E2DBBE  #D5D6AA  #9DBBAE  #769FB6  #188FA7
+   Fonts:   Lora (serif)  /  Source Sans 3 (sans serif)
+   Only pixel sizes are used for fonts, margins and padding.
+   ========================================================== */
+
+:root {
+  --sand: #E2DBBE;
+  --sage-yellow: #D5D6AA;
+  --sage: #9DBBAE;
+  --steel: #769FB6;
+  --teal: #188FA7;
+
+  /* Derived neutrals for readable text and a light page background */
+  --paper: #FAF8EF;
+  --ink: #1F2A2E;
+  --ink-soft: #4A5A5F;
+  --teal-dark: #0F6A7C;
+
+  --serif: "Lora", Georgia, "Times New Roman", serif;
+  --sans: "Source Sans 3", "Helvetica Neue", Arial, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 0 60px 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 20px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+iframe {
+  display: block;
+  max-width: 100%;
+}
+
+/* ---------- Main photo (widest element) ---------- */
+.main-photo {
+  width: 60%;
+  margin: 32px auto 8px auto;
+}
+
+.main-photo img {
+  width: 100%;
+  height: auto;
+}
+
+.main-photo figcaption {
+  margin: 0;
+  padding: 12px 16px 14px 16px;
+  background: var(--sand);
+  border-bottom: 4px solid var(--teal);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+
+/* ---------- Header ---------- */
+.article-header {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 48px 20px 8px 20px;
+}
+
+.headline {
+  margin: 0 0 16px 0;
+  font-family: var(--serif);
+  font-size: 52px;
+  line-height: 1.12;
+  font-weight: 700;
+  letter-spacing: -1px;
+  color: var(--ink);
+}
+
+.deck {
+  margin: 0 0 24px 0;
+  font-family: var(--sans);
+  font-size: 26px;
+  line-height: 1.35;
+  font-weight: 400;
+  color: var(--teal-dark);
+}
+
+.byline {
+  margin: 0;
+  padding: 14px 0 0 0;
+  border-top: 3px solid var(--sage);
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--ink-soft);
+}
+
+.byline .author {
+  color: var(--ink);
+}
+
+/* ---------- Story text ---------- */
+.story {
+  padding: 24px 20px 0 20px;
+}
+
+.story > p {
+  max-width: 700px;
+  margin: 0 auto 24px auto;
+}
+
+/* Drop cap on the first paragraph */
+.story > p:first-child::first-letter {
+  float: left;
+  padding: 6px 10px 0 0;
+  font-size: 78px;
+  line-height: 60px;
+  font-weight: 700;
+  color: var(--teal);
+}
+
+.subhead {
+  max-width: 700px;
+  margin: 48px auto 16px auto;
+  padding: 0;
+  font-family: var(--sans);
+  font-size: 30px;
+  line-height: 1.2;
+  font-weight: 700;
+  color: var(--teal-dark);
+}
+
+/* ---------- Links ---------- */
+a {
+  color: var(--teal-dark);
+  text-decoration: underline;
+  text-decoration-color: var(--steel);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+}
+
+a:hover,
+a:focus {
+  color: var(--ink);
+  background: var(--sage-yellow);
+  text-decoration-color: var(--teal);
+}
+
+/* ---------- Data visualizations ---------- */
+.dataviz iframe {
+  width: 100%;
+  min-width: 280px;
+  border: none;
+}
+
+.dataviz-single {
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 16px;
+  background: #FFFFFF;
+  border-top: 4px solid var(--steel);
+}
+
+.dataviz-pair {
+  display: flex;
+  align-items: stretch;
+  gap: 24px;
+  max-width: 1160px;
+  margin: 40px auto;
+}
+
+.dataviz-pair .dataviz {
+  flex: 1 1 0;
+  min-width: 0;
+  padding: 16px;
+  background: #FFFFFF;
+  border-top: 4px solid var(--steel);
+}
+
+/* ---------- Tablet ---------- */
+@media (max-width: 900px) {
+  .headline {
+    font-size: 40px;
+  }
+
+  .deck {
+    font-size: 22px;
+  }
+}
+
+/* ---------- Stack side-by-side charts ---------- */
+@media (max-width: 800px) {
+  .dataviz-pair {
+    flex-direction: column;
+    gap: 24px;
+    max-width: 800px;
+  }
+
+  .dataviz-pair .dataviz {
+    flex: none;
+    width: 100%;
+  }
+
+  .main-photo {
+    width: 100%;
+    margin: 24px auto 0 auto;
+  }
+}
+
+/* ---------- Phone ---------- */
+@media (max-width: 520px) {
+  body {
+    font-size: 18px;
+  }
+
+  .main-photo figcaption {
+    padding: 10px 16px 12px 16px;
+    font-size: 14px;
+  }
+
+  .article-header {
+    padding: 28px 16px 4px 16px;
+  }
+
+  .headline {
+    font-size: 32px;
+    letter-spacing: 0;
+  }
+
+  .deck {
+    font-size: 20px;
+  }
+
+  .byline {
+    font-size: 14px;
+  }
+
+  .story {
+    padding: 16px 16px 0 16px;
+  }
+
+  .story > p:first-child::first-letter {
+    font-size: 66px;
+    line-height: 52px;
+  }
+
+  .subhead {
+    font-size: 25px;
+  }
+
+  .dataviz-single,
+  .dataviz-pair .dataviz {
+    padding: 8px;
+  }
+}
